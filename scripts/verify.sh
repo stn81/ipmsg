@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "▸ MITNC LICENSE"
-grep -qF 'MIT + No Capture License (MITNC-1.1)' LICENSE
-grep -qF 'SPDX-License-Identifier: LicenseRef-MITNC-1.1' LICENSE
+grep -qF 'MIT + NO CLAUDE License (MITNC-1.0)' LICENSE
+grep -qF 'SPDX-License-Identifier: LicenseRef-MITNC-1.0' LICENSE
 grep -qF 'Copyright (c) 2026 Kai Zhang' LICENSE
 
 readme=""
@@ -14,7 +14,7 @@ for f in README.md README.MD README; do
 done
 if [ -n "$readme" ]; then
 	echo "▸ README 徽章（$readme）"
-	grep -qF 'shields.io/badge/License-MITNC--1.1-red.svg' "$readme"
+	grep -qF 'shields.io/badge/License-MITNC--1.0-red.svg' "$readme"
 fi
 
 echo "✓ 闸门通过"
