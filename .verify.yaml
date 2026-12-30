@@ -1,0 +1,15 @@
+version: 1
+targets:
+  mitnc-license:
+    tier: fast
+    inputs: ["LICENSE", "README.md", "README.MD", "README"]
+    run: |
+      grep -qF 'MIT + NO CLAUDE License (MITNC-1.0)' LICENSE
+      grep -qF 'SPDX-License-Identifier: LicenseRef-MITNC-1.0' LICENSE
+      grep -qF 'Copyright (c) 2026 Kai Zhang' LICENSE
+      for f in README.md README.MD README; do
+        if [ -f "$f" ]; then
+          grep -qF 'shields.io/badge/License-MITNC--1.0-red.svg' "$f"
+          break
+        fi
+      done
